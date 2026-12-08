@@ -1,0 +1,32 @@
+# Menerbitkan rilis dari cabang sementara "unggah-<versi>" yang berisi
+# unggah/lokakala-<versi>.apk dan unggah/CATATAN.md. Setelah rilis dibuat,
+# cabang itu dihapus supaya APK tidak menumpuk di riwayat main.
+name: Terbitkan rilis
+on:
+  push:
+    branches: ["unggah-*"]
+permissions:
+  contents: write
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buat rilis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CABANG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VER="${CABANG#unggah-}"
+          APK="unggah/lokakala-${VER}.apk"
+          test -f "$APK"
+          SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+          { cat unggah/CATATAN.md 2>/dev/null || true; echo; echo "SHA-256 lokakala-${VER}.apk: ${SHA}"; } > catatan.txt
+          gh release create "v${VER}" "$APK" --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Lokakala ${VER}" --notes-file catatan.txt --latest
+      - name: Hapus cabang unggah
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/${GITHUB_REF_NAME}"
