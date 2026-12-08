@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokakala · Kamera bukti kegiatan</title>
+<meta name="claude:search" content="Halaman unduh aplikasi Android Lokakala, kamera bukti kegiatan dengan stempel waktu dan GPS. Berisi fitur, cara memasang APK, dan riwayat versi, bernuansa nila dan jingga senja. Mirip landing page aplikasi.">
+<meta name="description" content="Lokakala: kamera Android untuk bukti kegiatan. Stempel waktu dan GPS, Datang/Pulang, laporan PDF, kode verifikasi foto.">
+<meta name="theme-color" content="#23305C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Jakarta";src:url(plus_jakarta_sans.ttf) format("truetype");font-weight:200 800;font-display:swap}
+:root{--nila:#23305C;--nila-2:#1A2446;--nila-3:#2E3D72;--emas:#F2A93B;--emas-2:#E9A23B;--krem:#FBF6EE;--teks:#1B2140;--redup:#5A6385;--garis:#E6E1D6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Jakarta",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--krem);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(26,36,70,.92);backdrop-filter:blur(8px);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top img{width:32px;height:32px;border-radius:9px}
+header.top b{font-weight:750;letter-spacing:.2px}
+header.top nav{margin-left:auto;display:flex;gap:20px;font-size:.92rem}
+header.top nav a{text-decoration:none;opacity:.8}
+header.top nav a:hover{opacity:1;color:var(--emas)}
+@media(max-width:640px){header.top nav{display:none}}
+
+.hero{background:radial-gradient(120% 90% at 80% 110%,#B5652C 0%,#5B3A5E 32%,var(--nila) 62%,var(--nila-2) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:84px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:48px}}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:650;letter-spacing:1.6px;text-transform:uppercase;color:var(--emas);margin-bottom:14px}
+h1{overflow-wrap:break-word;hyphens:auto;font-size:clamp(2rem,5.4vw,3.8rem);line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--emas)}
+.lead{font-size:1.12rem;opacity:.88;max-width:34em;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:1.02rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-emas{background:var(--emas);color:var(--nila-2);box-shadow:0 10px 30px -10px rgba(242,169,59,.7)}
+.btn-garis{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn svg{width:20px;height:20px}
+.meta{margin-top:16px;font-size:.86rem;opacity:.7}
+
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:38px;background:#0E1430;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.08)}
+.screen{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,#7A8FB4 0%,#9FA9BE 38%,#C99A6B 70%,#6B5A52 100%)}
+.screen .bar{position:absolute;top:0;left:0;right:0;height:40px;background:rgba(26,36,70,.55);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;letter-spacing:.3px}
+.screen .gps{position:absolute;top:52px;left:12px;font-size:.62rem;background:rgba(14,20,48,.6);padding:4px 9px;border-radius:20px;color:#FFD592}
+.screen .rail{position:absolute;right:10px;top:120px;display:flex;flex-direction:column;gap:10px}
+.screen .rail i{display:block;width:30px;height:30px;border-radius:50%;background:rgba(14,20,48,.55);border:1px solid rgba(255,255,255,.2)}
+.stamp{position:absolute;left:12px;bottom:118px;right:40px;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.stamp .t{font-size:.66rem;font-weight:700}
+.stamp .clock{display:flex;align-items:center;gap:8px}
+.stamp .clock b{font-size:2rem;font-weight:500;letter-spacing:-1px;line-height:1.05}
+.stamp .clock span{border-left:2px solid var(--emas);padding-left:7px;font-size:.6rem;line-height:1.35}
+.stamp .a{font-size:.56rem;line-height:1.4;margin-top:4px}
+.stamp .k{font-size:.52rem;opacity:.85;margin-top:5px;border-top:1px solid rgba(255,255,255,.4);padding-top:4px}
+.deck{position:absolute;left:0;right:0;bottom:0;height:104px;background:var(--nila-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tabs{display:flex;gap:16px;font-size:.62rem;opacity:.75}
+.tabs .on{color:var(--emas);opacity:1;font-weight:700}
+.shutter{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(242,169,59,.6)}
+
+section{padding:80px 0}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin:0 0 10px;letter-spacing:-.5px;font-weight:800;color:var(--nila)}
+.sub{color:var(--redup);max-width:40em;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--garis);border-radius:20px;padding:24px}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--nila);color:var(--emas);display:grid;place-items:center;margin-bottom:14px}
+.card .ico svg{width:24px;height:24px}
+.card h3{margin:0 0 6px;font-size:1.08rem;color:var(--nila)}
+.card p{margin:0;color:var(--redup);font-size:.95rem}
+
+.dark{background:var(--nila);color:#fff}
+.dark h2{color:#fff}
+.dark .sub{color:rgba(255,255,255,.7)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--nila-3);border-radius:18px;padding:22px 22px 22px 22px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--emas);color:var(--nila-2);font-weight:800;margin-bottom:12px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{opacity:.75;font-size:.93rem}
+.note{margin-top:28px;font-size:.9rem;opacity:.75}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;background:rgba(127,127,160,.15);padding:2px 6px;border-radius:6px;word-break:break-all}
+
+.versions{display:flex;flex-direction:column;gap:14px}
+.ver{display:grid;grid-template-columns:120px 1fr;gap:18px;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:18px 22px}
+@media(max-width:560px){.ver{grid-template-columns:1fr;gap:6px}}
+.ver .v{font-weight:800;color:var(--nila);font-size:1.1rem}
+.ver .d{font-size:.82rem;color:var(--redup)}
+.ver ul{margin:0;padding-left:18px;color:var(--teks)}
+.ver.baru{border-color:var(--emas);box-shadow:0 0 0 3px rgba(242,169,59,.18)}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;background:var(--emas);color:var(--nila-2);border-radius:20px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+details summary{cursor:pointer;color:var(--nila);font-weight:700;margin-top:16px}
+
+footer{background:var(--nila-2);color:rgba(255,255,255,.65);font-size:.88rem;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <img src="icon.svg" alt="">
+  <b>Lokakala</b>
+  <nav><a href="#fitur">Fitur</a><a href="#pasang">Cara pasang</a><a href="#versi">Riwayat versi</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Loka · tempat &nbsp;&nbsp; Kala · waktu</span>
+    <h1>Bukti kegiatan, tercatat <em>tempat</em> dan <em>waktunya</em>.</h1>
+    <p class="lead">Lokakala menstempel setiap foto dengan waktu, lokasi GPS, alamat, dan kode foto unik. Catat Datang dan Pulang, kelompokkan foto per kegiatan, lalu jadikan laporan PDF dalam sekali ketuk.</p>
+    <div class="cta">
+      <a id="unduh" class="btn btn-emas" href="https://github.com/tragulus/lokakala/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        <span id="unduh-teks">Unduh APK</span>
+      </a>
+      <a class="btn btn-garis" href="#pasang">Cara pasang</a>
+    </div>
+    <div class="meta" id="meta">Android 8.0 ke atas · gratis · tanpa iklan</div>
+  </div>
+
+  <div class="phone" aria-hidden="true"><div class="screen">
+    <div class="bar">Lokakala</div>
+    <div class="gps">GPS ±4 m</div>
+    <div class="rail"><i></i><i></i><i></i></div>
+    <div class="stamp">
+      <div class="t">Survei Lapangan</div>
+      <div class="clock"><b>08:15</b><span>12 Des 2026<br>Sabtu · WIB</span></div>
+      <div class="a">Jl. Contoh Raya No. 1, Kota Contoh<br><b>-6.200000, 106.816666</b></div>
+      <div class="k">Kode foto: K7Q2M9XR4T8B</div>
+    </div>
+    <div class="deck">
+      <div class="tabs"><span>Datang</span><span class="on">Foto</span><span>Pulang</span></div>
+      <div class="shutter"></div>
+    </div>
+  </div></div>
+</div></div>
+
+<section id="fitur"><div class="wrap">
+  <h2>Dibuat untuk kerja lapangan</h2>
+  <p class="sub">Awalnya dibuat untuk kebutuhan peneliti: bukti kegiatan, data dukung kehadiran, dan dokumentasi perjalanan dinas. Cocok juga untuk survei, inspeksi, dan kunjungan mitra.</p>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Stempel waktu &amp; GPS</h3><p>Jam, tanggal, alamat, koordinat, catatan, dan logo langsung tercetak di foto. Empat template stempel siap pakai, atau buat sendiri.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Datang &amp; Pulang</h3><p>Foto kehadiran dengan jam tiba dan pulang tercatat rapi, siap dipakai sebagai data dukung.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Kegiatan &amp; laporan</h3><p>Kelompokkan foto per kegiatan atau surat tugas, lalu ekspor laporan PDF dan Excel.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Kode foto &amp; verifikasi</h3><p>Setiap foto punya kode unik dan sidik SHA-256, jadi keaslian foto bisa diperiksa ulang kapan saja.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Ceklis foto</h3><p>Daftar foto wajib per kegiatan (sebelum-sesudah, titik sampling, dan lainnya). Kamera langsung diarahkan ke butir yang belum lengkap.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 11h5M19.5 8.5v5"/></svg></div><h3>Profil yang bisa dibagikan</h3><p>Profil Organisasi, Pribadi, atau Proyek dengan logo dan template sendiri. Bagikan ke rekan satu tim lewat berkas <code>.lokakala</code>.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/></svg></div><h3>Kamera lengkap</h3><p>Lensa ultra-wide, zoom halus, kamera depan dan belakang, rasio 3:4, 16:9, dan 1:1, serta stempel untuk foto lama dari galeri.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Data tetap di HP</h3><p>Tanpa akun dan tanpa iklan. Foto dan catatan disimpan di perangkat Anda sendiri.</p></div>
+  </div>
+</div></section>
+
+<section id="pasang" class="dark"><div class="wrap">
+  <h2>Cara memasang</h2>
+  <p class="sub">Lokakala belum ada di Play Store, jadi dipasang langsung dari berkas APK.</p>
+  <ol class="steps">
+    <li><b>Unduh APK</b><span>Ketuk tombol Unduh di atas dari HP Android Anda.</span></li>
+    <li><b>Izinkan pemasangan</b><span>Saat diminta, izinkan browser atau Files untuk "memasang aplikasi tidak dikenal".</span></li>
+    <li><b>Pasang &amp; buka</b><span>Buka berkas yang terunduh, ketuk Pasang, lalu ikuti pengenalan fitur singkat.</span></li>
+    <li><b>Perbarui kapan saja</b><span>Versi baru tinggal dipasang di atas versi lama. Data Anda tetap aman.</span></li>
+  </ol>
+  <p class="note" id="sha">Sidik SHA-256 berkas: lihat di halaman rilis.</p>
+</div></section>
+
+<section id="versi"><div class="wrap">
+  <h2>Riwayat versi</h2>
+  <p class="sub">Semua berkas APK lama tetap tersedia di <a href="https://github.com/tragulus/lokakala/releases">halaman rilis</a>.</p>
+  <div class="versions">
+    <div class="ver baru"><div><div class="v">0.5.0 <span class="pill">Terbaru</span></div><div class="d">8 Des 2026</div></div><ul>
+      <li>Pilihan lensa kini tombol di rel kanan (di bawah zoom), tidak lagi tersembunyi di menu</li>
+      <li>Pengenalan fitur saat pertama kali dibuka; bisa dibuka lagi dari Tentang</li>
+      <li>Riwayat versi di halaman Tentang</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.10</div><div class="d">7 Des 2026</div></div><ul><li>Tombol zoom pindah ke bawah rel; penggaris zoom tanpa alas nila</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.9</div><div class="d">7 Des 2026</div></div><ul><li>Halaman Tentang Lokakala</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.8</div><div class="d">7 Des 2026</div></div><ul><li>Getar halus di rana, zoom, dan tab mode</li></ul></div>
+  </div>
+  <details><summary>Tampilkan semua versi</summary><div class="versions" style="margin-top:14px">
+    <div class="ver"><div><div class="v">0.4.7</div><div class="d">7 Des 2026</div></div><ul><li>Pilihan tema warna (Senja, Baby Blue, Sakura, Lavender, Peach, Mocha, Butter)</li><li>Penjaga agar pratinjau kamera tidak kosong; nama APK memuat versi</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.6</div><div class="d">7 Des 2026</div></div><ul><li>Rana lebih cepat; stempel dan simpan foto berjalan di latar belakang</li><li>Kamera terbuka lebih cepat</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.5</div><div class="d">7 Des 2026</div></div><ul><li>Bagikan dan impor profil beserta template dan logo (berkas .lokakala)</li><li>Tahan tombol zoom untuk penggaris zoom halus</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.4</div><div class="d">7 Des 2026</div></div><ul><li>Judul kegiatan di stempel Panel/Ringkas dibatasi lebarnya pada foto lanskap</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.3</div><div class="d">6 Des 2026</div></div><ul><li>16:9 selebar layar di lebih banyak HP; pil GPS tidak menimpa stempel lanskap</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.2</div><div class="d">6 Des 2026</div></div><ul><li>Pengaturan dibagi jadi tab (Profil, Stempel, Kamera, Umum); menu lebih ringkas</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.1</div><div class="d">6 Des 2026</div></div><ul><li>Foto 16:9 memakai seluruh lebar layar</li><li>Jenis profil: Organisasi, Pribadi, Proyek</li></ul></div>
+    <div class="ver"><div><div class="v">0.4.0</div><div class="d">6 Des 2026</div></div><ul><li>Ceklis foto bertipe: centang, isian, ya/tidak, foto; kamera bisa diarahkan ke butir ceklis</li><li>Laporan PDF dan Excel memuat jawaban ceklis</li></ul></div>
+    <div class="ver"><div><div class="v">0.3.0</div><div class="d">6 Des 2026</div></div><ul><li>Tata letak kamera baru: bilah atas tipis, rel kontrol, deck gelap nila, tab Datang/Foto/Pulang</li><li>Menu garis tiga berisi Laporan, Ceklis, Kegiatan, Verifikasi, dan lainnya</li><li>Stempel satu blok di kiri bawah</li></ul></div>
+    <div class="ver"><div><div class="v">0.2.x</div><div class="d">Nov–Des 2026</div></div><ul><li>Versi awal: stempel waktu/GPS, Datang/Pulang, kegiatan per surat tugas, laporan PDF, SHA-256 dan verifikasi</li></ul></div>
+  </div></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Lokakala</b> · oleh Tragulus Workshop</span>
+  <a href="https://github.com/tragulus/lokakala/releases">Semua rilis</a>
+  <span>Huruf Plus Jakarta Sans (SIL OFL)</span>
+</div></footer>
+
+<script>
+// Ambil rilis terbaru supaya tombol Unduh selalu menunjuk APK terbaru tanpa mengubah halaman.
+fetch("https://api.github.com/repos/tragulus/lokakala/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(rel => {
+    const apk = (rel.assets || []).find(a => a.name.endsWith(".apk"));
+    if (!apk) return;
+    const ver = (rel.tag_name || "").replace(/^v/, "");
+    document.getElementById("unduh").href = apk.browser_download_url;
+    document.getElementById("unduh-teks").textContent = "Unduh APK " + ver;
+    const mb = (apk.size / 1048576).toFixed(1).replace(".", ",");
+    document.getElementById("meta").textContent = apk.name + " · " + mb + " MB · Android 8.0 ke atas · gratis";
+    const m = (rel.body || "").match(/SHA-256[^0-9a-f]*([0-9a-f]{64})/i);
+    if (m) document.getElementById("sha").innerHTML = "Sidik SHA-256 " + apk.name + ": <code>" + m[1] + "</code>";
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
